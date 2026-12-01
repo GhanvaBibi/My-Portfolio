@@ -1,620 +1,524 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Ghanva bibi</title>
-	
-		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
-		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-        <link rel="stylesheet" href="./css/slick.css" />
-        <link rel="stylesheet" href="./css/slick-theme.css" />
-		<link rel="stylesheet" href="./css/style.css">
-	
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghanva Bibi — WordPress & AI Product Developer</title>
+<meta name="description" content="Ghanva Bibi builds custom WordPress, Webflow and Shopify websites and multi-tenant SaaS products with AI coding agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#B177B1; --brand-dark:#7E4A80; --brand-deep:#4A2A4C; --brand-soft:#F7EFF7; --brand-line:#EADAEA;
+  --ink:#1F1A24; --muted:#625A6A; --line:#ECE7EF; --bg:#FCFAFD; --white:#fff;
+  --radius:18px; --shadow:0 18px 50px -20px rgba(74,42,76,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.display{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 "Plus Jakarta Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--brand-dark)}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--brand)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-top:12px;max-width:620px}
+.sec-head p{color:var(--muted);max-width:420px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:700 15px/1 "Plus Jakarta Sans";transition:.2s;border:1.5px solid transparent;cursor:pointer}
+.btn-primary{background:var(--brand-deep);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--brand-line);background:#fff;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(252,250,253,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.2s}
+nav.scrolled{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans"}
+.logo span{width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px}
+.links{display:flex;gap:30px;font:600 14.5px "Plus Jakarta Sans";color:var(--muted)}
+.links a:hover{color:var(--brand-dark)}
+.nav-cta{padding:11px 20px;font-size:14px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger svg{width:26px;height:26px;stroke:var(--ink);stroke-width:2.2}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(177,119,177,.22),rgba(177,119,177,0) 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--brand-line);border-radius:999px;padding:7px 16px 7px 8px;font:600 13.5px "Plus Jakarta Sans";box-shadow:0 6px 20px -12px rgba(74,42,76,.35)}
+.badge i{width:9px;height:9px;border-radius:50%;background:#3BB273;box-shadow:0 0 0 4px rgba(59,178,115,.18);margin-left:8px}
+.hero h1{font-size:clamp(40px,5.6vw,66px);font-weight:800;margin:24px 0 20px}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--brand-soft);z-index:-1;border-radius:4px}
+.hero .lead{font-size:18px;color:var(--muted);max-width:540px}
+.hero .ctas{display:flex;gap:12px;margin:34px 0 44px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat b{display:block;font:800 32px/1 "Plus Jakarta Sans";color:var(--brand-deep)}
+.stat span{font-size:13.5px;color:var(--muted)}
+
+.stage{position:relative;height:500px}
+.browser{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.browser .bar{height:28px;background:#F4F0F6;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#DCCFDE}
+.browser .bar span{margin-left:10px;font-size:10.5px;color:var(--muted);background:#fff;border-radius:6px;padding:2px 10px}
+.browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.b1{width:78%;right:0;top:10px;transform:rotate(1.5deg)}
+.b2{width:66%;left:0;bottom:0;transform:rotate(-2deg)}
+.float{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);padding:14px 16px;font-size:13px}
+.float b{font:700 14px "Plus Jakarta Sans";display:block}
+.f1{left:4%;top:20px;display:flex;align-items:center;gap:12px}
+.f1 .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center}
+.f1 .ic svg{width:20px;height:20px;stroke:var(--brand-dark);fill:none;stroke-width:2}
+.f2{right:2%;bottom:46px}
+.f2 .chips{display:flex;gap:6px;margin-top:8px}
+.f2 .chips span{font-size:11px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+
+/* ---------- logos strip ---------- */
+.strip{padding:26px 0;border-block:1px solid var(--line);background:#fff}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.strip p{font:700 12px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.strip .names{display:flex;gap:36px;flex-wrap:wrap;font:800 17px "Plus Jakarta Sans";color:#B9AABD}
+
+/* ---------- products ---------- */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.product{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product .shot{aspect-ratio:16/9;background:var(--brand-soft);position:relative;overflow:hidden}
+.product .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.careos-art{position:absolute;inset:0;background:linear-gradient(135deg,#4A2A4C,#7E4A80 55%,#B177B1);padding:26px;display:grid;grid-template-columns:120px 1fr;gap:14px}
+.careos-art .side{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.careos-art .side i{height:8px;border-radius:4px;background:rgba(255,255,255,.28)}
+.careos-art .side i:first-child{width:60%;background:#fff;height:10px;margin-bottom:6px}
+.careos-art .main{display:grid;grid-template-rows:auto 1fr;gap:12px}
+.careos-art .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.careos-art .kpis div{background:#fff;border-radius:10px;padding:10px}
+.careos-art .kpis b{display:block;font:800 18px "Plus Jakarta Sans";color:var(--brand-deep)}
+.careos-art .kpis span{font-size:10px;color:var(--muted)}
+.careos-art .table{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.careos-art .row{display:grid;grid-template-columns:1.4fr 1fr .7fr;gap:10px;align-items:center}
+.careos-art .row i{height:7px;border-radius:4px;background:#EEE6EF}
+.careos-art .row s{height:16px;border-radius:999px;background:var(--brand-soft);text-decoration:none}
+.careos-art .lock{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.35);color:#fff;font:700 11px "Plus Jakarta Sans";padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.product .body{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.product .kicker{font:700 12px "Plus Jakarta Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--brand-dark)}
+.product h3{font-size:28px;font-weight:800;margin:6px 0 10px}
+.product p{color:var(--muted)}
+.product p.role{margin-top:10px;font-size:14px;color:var(--brand-deep);background:var(--brand-soft);border-radius:10px;padding:8px 12px}
+.product p.role b{font-weight:700}
+.product ul{list-style:none;margin:18px 0 22px;display:grid;gap:8px}
+.product li{display:flex;gap:10px;font-size:14.5px}
+.product li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237E4A80' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:600 12px "Plus Jakarta Sans";color:var(--brand-dark);border:1px solid var(--brand-line);border-radius:8px;padding:4px 10px;background:#fff}
+.product .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.link{font:700 14.5px "Plus Jakarta Sans";color:var(--brand-dark);display:inline-flex;align-items:center;gap:6px}
+.link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;transition:.2s}
+a:hover .link svg,.link:hover svg{transform:translate(2px,-2px)}
+.muted{color:var(--muted);font-size:14px}
+
+.ai-band{margin-top:24px;border-radius:24px;background:var(--brand-deep);color:#fff;padding:34px 36px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+.ai-band::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(177,119,177,.55),transparent 70%)}
+.ai-band h3{font-size:26px;font-weight:800}
+.ai-band p{color:#E3D3E4;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+.steps div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.steps b{font:800 12px "Plus Jakarta Sans";color:#E8C6E8;letter-spacing:.08em}
+.steps p{margin:6px 0 0;font-size:13.5px;color:#fff}
+
+/* ---------- experience ---------- */
+.exp-bg{background:#fff;border-block:1px solid var(--line)}
+.timeline{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:28px 30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.job.now{background:linear-gradient(180deg,var(--brand-soft),#fff);border-color:var(--brand-line)}
+.job .when{font:700 14px "Plus Jakarta Sans";color:var(--brand-dark)}
+.job .now-pill{display:inline-block;margin-top:8px;font:700 11px "Plus Jakarta Sans";letter-spacing:.08em;text-transform:uppercase;color:#2E8B5A;background:#E5F6EC;border-radius:999px;padding:4px 10px}
+.job h3{font-size:21px;font-weight:700}
+.job .org{color:var(--muted);margin:2px 0 12px;font-size:15px}
+.job .org b{color:var(--ink)}
+.job ul{padding-left:18px;display:grid;gap:6px;font-size:15px}
+.job li::marker{color:var(--brand)}
+.job .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:4px}
+.job .split h4{font-size:14px;color:var(--brand-dark);margin-bottom:8px}
+
+/* ---------- work ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:600 14px "Plus Jakarta Sans";color:var(--muted);cursor:pointer;transition:.2s}
+.filters button:hover{border-color:var(--brand)}
+.filters button.on{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft);position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.card .thumb .plat{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);font:700 11px "Plus Jakarta Sans";letter-spacing:.06em;text-transform:uppercase;color:var(--brand-dark);padding:5px 10px;border-radius:999px}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;font-weight:700}
+.card p{color:var(--muted);font-size:14px;margin:6px 0 16px;flex:1}
+.card.hide{display:none}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc div{padding:28px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:24px;height:24px;stroke:var(--brand-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14.5px}
+
+/* ---------- skills + edu ---------- */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.panel h3{font-size:20px;font-weight:800;margin-bottom:18px}
+.bars{display:grid;gap:14px;margin-bottom:24px}
+.bars .lbl{display:flex;justify-content:space-between;font:600 14px "Plus Jakarta Sans";margin-bottom:6px}
+.bars .lbl span:last-child{color:var(--muted);font-weight:500}
+.bars .tr{height:8px;border-radius:8px;background:var(--brand-soft);overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--brand),var(--brand-dark))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--brand-line);border-radius:999px;padding:6px 13px;font:600 13px "Plus Jakarta Sans"}
+.edu .yr{font:700 13px "Plus Jakarta Sans";color:var(--brand-dark)}
+.edu b{display:block;font:700 18px "Plus Jakarta Sans";margin:4px 0}
+.edu p{color:var(--muted);font-size:14.5px}
+.edu hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+
+/* ---------- contact ---------- */
+.contact{background:var(--brand-deep);color:#fff;border-radius:32px;padding:64px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:-160px;bottom:-200px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(177,119,177,.5),transparent 70%)}
+.contact h2{font-size:clamp(32px,4.4vw,50px);font-weight:800;position:relative}
+.contact h2 em{font-style:normal;color:#E8B8E8}
+.contact .lead{color:#E3D3E4;margin:16px 0 30px;max-width:440px;position:relative}
+.contact .ctas{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.contact .btn-light{background:#fff;color:var(--brand-deep)}
+.contact .btn-light:hover{background:var(--brand-soft)}
+.contact .btn-line{border-color:rgba(255,255,255,.35);color:#fff}
+.contact .btn-line:hover{border-color:#fff}
+.clist{display:grid;gap:12px;position:relative;align-content:center}
+.clist a,.clist div{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 18px;transition:.2s}
+.clist a:hover{background:rgba(255,255,255,.14)}
+.clist svg{width:20px;height:20px;flex:none;stroke:#E8B8E8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clist small{display:block;font-size:11.5px;color:#CDB6CF;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.clist span{font:600 15px "Plus Jakarta Sans"}
+
+footer{padding:36px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.socials{display:flex;gap:10px}
+.socials a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;transition:.2s}
+.socials a:hover{border-color:var(--brand);color:var(--brand-dark)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid,.products,.two,.contact,.ai-band{grid-template-columns:1fr}
+  .stage{height:420px;max-width:560px}
+  .grid,.svc{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr;gap:10px}
+  .steps{grid-template-columns:1fr 1fr}
+  .contact{padding:44px 32px}
+}
+@media (max-width:760px){
+  section{padding:70px 0}
+  .links,.nav-cta{display:none}
+  .burger{display:block}
+  nav.open .links{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:20px 4vw 26px;gap:18px;border-bottom:1px solid var(--line);font-size:17px}
+  .grid,.svc,.job .split{grid-template-columns:1fr}
+  .stage{height:330px}
+  .f2{bottom:10px}
+  .stats{gap:26px}
+  .stat b{font-size:26px}
+  .strip .names{gap:20px;font-size:15px}
+}
+</style>
 </head>
 <body>
-  <section>
-    <div class="container">
-      <!-- Navigation -->
-<nav class="navbar">
-  <a href="#" class="logo">GB</a>
-  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#about">ABOUT</a></li>
-    <li><a href="#services">SERVICES</a></li>
-    <li><a href="#portfolio">WORK</a></li>
-    <li><a href="#buget">PRICING</a></li>
-    <li><a href="#contact">CONTACT</a></li>
-  </ul>
-  <a href="#" class="btn">Hire ME</a>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span>GB</span>Ghanva Bibi</a>
+    <div class="links" id="links">
+      <a href="#products">Products</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="MYCV.pdf" download="Ghanva-Bibi-CV.pdf" class="btn btn-primary nav-cta">Download CV</a>
+    <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </nav>
-    </div>
-  </section>
-   <!-- banner section start  -->
-  <section class="banner">
-    <div class="container">
-      <div class="flex_wrap">
-  <div class="r_col">
-    <h1><strong>Let's</strong> Build <strong>Something</strong> Great <strong> Together</strong></h1>
-    <p>I’m Ghanva Bibi, a passionate front-end and WordPress developer based in <strong>#PAKISTAN</strong> I craft pixel-perfect, interactive websites and applications that elevate your brand.</p>
-    <div class="btn_wrap">
-    <a href="#portfolio" class="btn">View My Work</a>
-    <a href="MYCV.pdf" download="Ghanva-Bibi-CV.pdf" class="btn">Download CV</a>
-    </div>
-  </div>
-  <div class="l_col">
-    <img src="" alt="">
-  </div>
-  </div>
-  </div>
-</section>
- <!-- banner section end  -->
- <!-- about section start  -->
-<section class="about_us">
-  <div class="container">
-    <div id="about" class="about_wrap" >
-      <div class="r_col">
-      <h2>WHO <strong> AM </strong> I?</h2>
-      <p>I’m a passionate Software Engineer and Web Developer.
-       I specialize in creating custom, responsive, and user-friendly websites using WordPress, Webflow, and Shopify. I have over 2 years of experience working with international clients and agencies, developing creative and performance-driven websites tailored to business needs.
-      </p>
-      <p>I earned my Bachelor's degree in Software Engineering from the University of Azad Jammu and Kashmir, Muzaffarabad (2018–2022). Since then, I’ve worked remotely with Zinda Agency (Canada), contributing to various high-profile projects, and currently serve as a developer with CloudRCM Billing Solutions, where I focus on custom WordPress development for medical and healthcare clients.
-      My goal is to deliver clean, efficient, and modern web solutions that help brands grow their digital presence.
-     </p>
-     <a href="MYCV.pdf" download="Ghanva-Bibi-CV.pdf" class="btn">Download CV</a>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i></i>Now building SaaS products at Iplex</span>
+      <h1>WordPress &amp; <em>AI Product</em> Developer</h1>
+      <p class="lead">I'm Ghanva Bibi, a software engineer from Pakistan. I build fast, pixel-perfect WordPress, Webflow and Shopify websites, and as an AI product developer I build the CareOS and AppointSlot apps.</p>
+      <div class="ctas">
+        <a href="#work" class="btn btn-primary">View my work <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="MYCV.pdf" download="Ghanva-Bibi-CV.pdf" class="btn btn-ghost"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
       </div>
-      <div class="l_col">
-        <h2>EXPERT <strong>IN</strong></h2>
-        <p>I’m skilled in front-end development and WordPress customization. Here’s a quick overview of my language and tool expertise:</p>
-        <div class="skills">
-           <div class="skill">
-    <label>HTML</label>
-    <div class="skill-bar">
-      <div class="skill-fill html">99%</div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <label>CSS</label>
-    <div class="skill-bar">
-      <div class="skill-fill css">95%</div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <label>JavaScript</label>
-    <div class="skill-bar">
-      <div class="skill-fill js">65%</div>
-    </div>
-  </div>
-
-  <div class="skill">
-    <label>WordPress</label>
-    <div class="skill-bar">
-      <div class="skill-fill wp">90%</div>
-    </div>
-  </div>
-        </div>
+      <div class="stats">
+        <div class="stat"><b>3+</b><span>years of experience</span></div>
+        <div class="stat"><b>13</b><span>projects shipped</span></div>
+        <div class="stat"><b>2</b><span>SaaS products in build</span></div>
       </div>
     </div>
-</section>
- <!-- about section end  -->
- <!-- education section start  -->
-<section class="edu">
-  <div class="container">
-    <div class="edu_wrap">
-      <div class="r_col">
-        <h2>EDUCATION</h2>
-        <div class="scrollar">
-
-    <div class="slide r_border">
-      <div class="date">2018-2022</div>
-      <div class="title">BS Software Engineering</div>
-      <div class="org">UAJK University, Muzaffarabad</div>
-      <p>Graduated with expertise in web development, UI/UX, and custom WordPress solutions.</p>
+    <div class="stage">
+      <div class="browser b1"><div class="bar"><i></i><i></i><i></i><span>appointslot.com</span></div><img src="images/shot-appointslot.jpg" alt="AppointSlot website"></div>
+      <div class="browser b2"><div class="bar"><i></i><i></i><i></i><span>codecure.us</span></div><img src="images/shot-codecure.jpg" alt="CodeCure website"></div>
+      <div class="float f1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><div><b>Built with AI agents</b>Claude Code · Cursor</div></div>
+      <div class="float f2"><b>Stack I ship with</b><div class="chips"><span>WordPress</span><span>React</span><span>Next.js</span></div></div>
     </div>
+  </div>
+</header>
 
+<div class="strip">
+  <div class="wrap">
+    <p>Worked with</p>
+    <div class="names"><span>Iplex</span><span>CloudRCM</span><span>Zinda Agency</span><span>Highsman</span><span>Croton</span></div>
   </div>
-  </div>
-  <div class="l_col">
-    <h2>EXPERIENCE</h2>
-  <div class="scrollar">
-     <div class="slide r_border">
-      <div class="date">Oct 2025 - Present</div>
-      <div class="title">WordPress &amp; AI Product Developer</div>
-      <div class="org">Iplex</div>
-      <p>Built the WordPress marketing site for <a href="https://www.appointslot.com/" target="_blank">AppointSlot</a> and develop Iplex's SaaS products, CareOS (hospital &amp; clinic operating system) and AppointSlot (scheduling SaaS), with AI coding agents like Claude Code and Cursor.</p>
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Iplex products</span><h2>Two SaaS products I'm building right now</h2></div>
+      <p>At Iplex I'm the WordPress developer, and as an AI product developer I build our two apps: CareOS and AppointSlot.</p>
     </div>
-     <div class="slide r_border">
-      <div class="date">Jan 2025 - Present</div>
-      <div class="title">Web Developer</div>
-      <div class="org">CloudRCM Billing Solutions</div>
-      <p>Leading custom WordPress projects for healthtech platforms.</p>
-    </div> 
-    <div class="slide r_border">
-      <div class="date">Jan 2023 - July 2024</div>
-      <div class="title">Web Developer</div>
-      <div class="org">Zinda Agency (Remote)</div>
-      <p>Worked on custom WordPress, Shopify and Webflow projects for global clients.</p>
-    </div>
-
-    <div class="slide r_border">
-      <div class="date">2021 (Internship)</div>
-      <div class="title">Junior Web Developer</div>
-      <div class="org">Freelance Projects</div>
-      <p>Built small business sites using WordPress and front-end stacks.</p>
-    </div>
-
-  </div>
-  </div>
-      </div>
-    
-  </div>
-</section>
- <!-- education section end  -->
- <!-- services section start  -->
- <section  id="services" class="cvit-section-service bg--overlay" data-parallax-bg-img="http://themelooks.net/demo/cvit/wordpress/wp-content/uploads/2018/01/bg.jpg">
-            <div class="container">
-                <div class="section--title"><h2><strong>WHAT I DO</strong></h2></div>
-                <div class="row AdjustRow">
-                    
-                           
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-code"></i>
-                                    <h4 class="split--words">Custom Web Development </h4></div>
-                                    <div class="service--content">
-                                        
-                                        <p>Develop fully custom websites, dynamic UIs, and interactive components with clean, scalable code.</p>                                   
-                                       </div>
-                                </div>
-                           
-                            
-                           
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-wordpress"></i>
-                                    <h4 class="split--words">WordPress Theme Customization</h4></div>
-                                    <div class="service--content">
-                                        <p>Build and customize WordPress themes, integrate plugins, and manage CMS-powered websites for clients.</p>                                    </div>
-                                </div>
-                        
-
-                            
-                            
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-object-group"></i>
-                                    <h4 class="split--words">UI/UX Design & Prototyping</h4></div>
-                                    <div class="service--content">
-                                        <p>Create modern, functional, and user-centered interface designs with wireframes and interactive prototypes.</p>                                    </div>
-                                </div>
-                        
-
-                            
-                          
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-plug"></i>
-                                    <h4 class="split--words">API Integration & Backend Dev</h4></div>
-                                    <div class="service--content">
-                                        <p>Connect web apps with REST APIs, handle data operations, and implement server-side logic and automation.</p>                                    </div>
-                                </div>
-                           
-
-                            
-                            
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-mobile-screen-button"></i>
-                                    <h4 class="split--words">Responsive & Mobile-First Design</h4></div>
-                                    <div class="service--content">
-                                        <p>Ensure websites are fully responsive, adaptive to all screen sizes, and optimized for mobile-first performance.</p>                                    </div>
-                                </div>
-                           
-
-                            
-                            
-                                <div class="service--item service-icon-left text-left service-nobox">
-                                    <div class="service--icon"><i class="fa fa-gauge-high"></i>
-                                    <h4 class="split--words">Web Performance Optimization</h4></div>
-                                    <div class="service--content">
-                                        
-                                        <p>Optimize website speed, improve SEO scores, and enhance UX by reducing load times and boosting performance.</p>                                    
-                                      </div>
-                                </div>
-                            </div>
-
-                                           
+    <div class="products">
+      <article class="product reveal">
+        <div class="shot">
+          <div class="careos-art" aria-hidden="true">
+            <div class="side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="main">
+              <div class="kpis"><div><b>128</b><span>Patients today</span></div><div><b>14</b><span>In queue</span></div><div><b>32</b><span>Lab orders</span></div></div>
+              <div class="table"><div class="row"><i></i><i></i><s></s></div><div class="row"><i></i><i></i><s></s></div><div class="row"><i></i><i></i><s></s></div><div class="row"><i></i><i></i><s></s></div></div>
             </div>
- </section>
-  <!-- services section end  -->
- <!-- portfolio section start  -->
-    <section id="portfolio">
-      <div class="container">
-      <div class="portfolio">
-  <h2>AWESOME WORKS</h2>
-  <div class="filter-btns">
-    <button class="filter-btn active" data-filter="all">All Projects</button>
-    <button class="filter-btn" data-filter="wordpress">WordPress</button>
-    <button class="filter-btn" data-filter="webflow">Webflow</button>
-    <button class="filter-btn" data-filter="shopify">Shopify</button>
-    <button class="filter-btn" data-filter="custom">Custom Code</button>
-  </div>
+            <span class="lock">PRIVATE PRODUCT</span>
+          </div>
+        </div>
+        <div class="body">
+          <span class="kicker">AI product · App development</span>
+          <h3>CareOS</h3>
+          <p>A secure, multi-tenant operating system for hospitals and clinics.</p>
+          <p class="role"><b>My role:</b> CareOS app development as AI product developer</p>
+          <ul>
+            <li>Staff web app in React, Vite and TypeScript on a shared design system</li>
+            <li>Patients, appointments &amp; queues, billing, pharmacy, lab, radiology and notifications</li>
+            <li>Role-based permissions, unit tests and Playwright end-to-end tests</li>
+          </ul>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>NestJS API</span><span>Playwright</span></div>
+          <div class="foot"><span class="muted">Demo available on request</span><a class="link" href="#contact">Ask for a demo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
 
-  <div class="project-grid">
-    <!-- halifax -->
-    <div class="project-card wordpress">
-      <img src="./images/halifax_box.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Halifax Realestate</h3>
-        <button class="view-btn"
-  data-title="Halifax Realestate"
-  data-desc="Halifax Realestate is a dynamic, lead-generating real estate platform tailored for property buyers, sellers, and investors in the Halifax area. The website integrates MLS listings, interactive maps, and filtering tools to help users browse homes with ease. It features property galleries, mortgage calculators, agent bios, and a modern, responsive UI that ensures a seamless user experience across all devices. Built on WordPress for ease of updates and content management."
-  data-link="https://halifaxrealestateforsale.ca/"
-  data-img1="images/halifaxuikit.jpeg"
-  data-img2="images/halifaxfullpageimg.png"
-  data-img3="images/halifaxresponsive.png"
-  data-img4="images/halifaxcolour.png"
-  data-heading1="Halifax UI Kit"
-  data-heading2="Halifax Full Page"
-  data-heading3="Halifax Responsive View"
-  data-heading4="Halifax Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- lilaverse -->
-    <div class="project-card webflow">
-      <img src="./images/lila-box.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Lilaverse</h3>
-        <button class="view-btn" data-title="Lilaverse" data-desc="Lilaverse is a modern digital ecosystem designed for creators, fans, and influencers. The website is built on Webflow with clean animations, structured sections, and a bold futuristic design. Its main focus is showcasing the app’s features — such as social interaction tools, NFTs, creator monetization, and community-building features. The design emphasizes interactivity, sleek UI, and Web3 integration readiness."
-        data-link="https://www.lilaverse.app/"
-        data-img1="images/lilauikit.png"
-  data-img2="images/lilaversefullimg.png"
-  data-img3="images/lilaresponsive.png"
-  data-img4="images/lilacolors.png"
-  data-heading1="Lilaverse UI Kit"
-  data-heading2="Lilaverse Full Page"
-  data-heading3="Lilaverse Responsive View"
-  data-heading4="Lilaverse Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- homeshack -->
-     <div class="project-card wordpress">
-      <img src="./images/homeshack.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Homes Hack</h3>
-        <button class="view-btn" data-title="homes Hack" data-desc="Homes Hack is a comprehensive real estate platform that allows users to browse and list homes for sale or rent. It includes advanced search filters, property comparison, and user dashboards. The site is optimized for SEO and local targeting, and it integrates Google Maps and IDX/MLS APIs. Clean design, mobile-first layout, and efficient loading contribute to user engagement and lead capture."
-        data-link="https://homeshack.com/"
-        data-img1="images/homeshackuikit.png"
-  data-img2="images/homeshackfullimg.png"
-  data-img3="images/homeshackresponsive.png"
-  data-img4="images/homeshackcolor.png"
-  data-heading1="Homes-Hack UI Kit"
-  data-heading2="Homes-Hack Full Page"
-  data-heading3="Homes-Hack Responsive View"
-  data-heading4="Homes-Hack Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-     
-    <!-- cloudrcm -->
-    <div class="project-card custom">
-      <img src="./images/CRCM.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Cloud RCM</h3>
-        <button class="view-btn" data-title="CloudRCM Solutions" data-desc="CloudRCM is a professional web presence for a healthcare revenue cycle management company. The site clearly outlines services like billing, coding, patient management, and compliance. With a focus on healthcare B2B clients, the site uses a clean, clinical UI, reassuring visuals, and strategic call-to-actions to build trust and drive consultation requests. Fully responsive with attention to accessibility and HIPAA compliance cues."
-        data-link="https://www.cloudrcmsolutions.com/"
-        data-img1="images/crcmuikit.jpeg"
-  data-img2="images/CRCMfullpageimg.png"
-  data-img3="images/rcmreponsive.png"
-  data-img4="images/cloutrcmcolor.png"
-  data-heading1="CloudRCM UI Kit"
-  data-heading2="CloudRCM Full Page"
-  data-heading3="CloudRCM Responsive View"
-  data-heading4="CloudRCM Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- hotelengin -->
-    <div class="project-card wordpress">
-      <img src="./images/engine.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Hotel Engine</h3>
-        <button class="view-btn" data-title="Hotel Engine" data-desc="Hotel Engine is a travel tech platform providing hotel booking services for businesses. The website emphasizes corporate travel benefits, cost-saving analytics, and centralized billing. The design is professional and minimal, with an enterprise tone. Features include customer testimonials, partner integrations, and gated content for enterprise leads. Built for fast performance and lead conversion."
-        data-link="https://engine.com/"
-        data-img1="images/hotelenginuikit.png"
-  data-img2="images/hotelenginefullpage.jfif"
-  data-img3="images/hotelenginresponsive.png"
-  data-img4="images/hotelenginecolor.png"
-  data-heading1="Hotel-Engine UI Kit"
-  data-heading2="Hotel-Engine Full Page"
-  data-heading3="Hotel-Engine Responsive View"
-  data-heading4="Hotel-Engine Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- zinda agency -->
-    <div class="project-card webflow">
-      <img src="./images/zinda-box.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Zinda Agency</h3>
-        <button class="view-btn" data-title="Zinda Agency" data-desc="Zinda is a creative digital marketing agency with a strong emphasis on branding and visual storytelling. Built using Webflow, the site features smooth transitions, engaging imagery, and modular case studies. It highlights services like UI/UX, strategy, and media production. A sleek design with a dark-mode aesthetic adds a high-end, boutique feel that appeals to tech startups and premium clients."
-        data-link="https://www.zinda.agency/"
-        data-img1="images/zindaUikit.png"
-  data-img2="images/zindaagencyfullpage.png"
-  data-img3="images/zindaresponsive.png"
-  data-img4="images/zindaagencycolor.png"
-  data-heading1="Zinda-Agency UI Kit"
-  data-heading2="Zinda-Agency Full Page"
-  data-heading3="Zinda-Agency Responsive View"
-  data-heading4="Zinda-Agency Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- precon properties -->
-    <div class="project-card webflow">
-      <img src="./images/preconbox.png" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Pre Construction</h3>
-        <button class="view-btn" data-title="Pre Construction" data-desc="Precon Properties focuses on the promotion of pre-construction condos and investment opportunities in growing urban areas. The site provides investors with floorplans, pricing, incentives, and exclusive deals. It includes lead capture forms, project brochures, and detailed property showcases, all within a modern, elegant Webflow interface optimized for conversions."
-        data-link="https://www.preconproperties.ca/"
-        data-img1="images/preconuikit.png"
-  data-img2="images/reconfullimg.png"
-  data-img3="images/reconresponsive.png"
-  data-img4="images/preconcolor.png"
-  data-heading1="Pre-Con UI Kit"
-  data-heading2="Pre-Con Full Page"
-  data-heading3="Pre-Con Responsive View"
-  data-heading4="Pre-Con Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- healthqestbilng -->
-    <div class="project-card custom ">
-      <img src="./images/HQB.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Health Quest Billing</h3>
-        <button class="view-btn" data-title="Health Quest Billing" data-desc="Health Quest Billing provides professional medical billing solutions for practices and healthcare facilities. The website is structured to highlight the company’s key services — revenue cycle optimization, insurance claim handling, and patient billing support. The custom-built layout ensures unique branding, performance, and scalable content updates."
-        data-link="https://www.healthquestbilling.com/"
-        data-img1="images/HQ-uikit.png"
-  data-img2="images/HQBfullimg.png"
-  data-img3="images/HQ-responsive.jpg"
-  data-img4="images/healthquestcolor.png"
-  data-heading1="Health-Quest UI Kit"
-  data-heading2="Health-Quest Full Page"
-  data-heading3="Health-Quest Responsive View"
-  data-heading4="Health-Quest Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- Croton Watches  -->
-    <div class="project-card shopify">
-      <img src="./images/croton.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Croton Watch</h3>
-        <button class="view-btn" data-title="Croton Watch" data-desc="Croton Watch is a sleek, high-performance Shopify store for a heritage watch brand. The site showcases product collections, detailed specs, reviews, and secure checkout. It includes custom filters, responsive design, and visual storytelling through lifestyle photography. Built with conversion and luxury branding in mind, it’s optimized for speed and mobile UX."
-        data-link="https://www.crotonwatch.com/"
-        data-img1="images/crotonuikit.png"
-  data-img2="images/crotonwatchesfullpage.png"
-  data-img3="images/crotonresponsive.png"
-  data-img4="images/crotoncolor.png"
-  data-heading1="Croton-Watch UI Kit"
-  data-heading2="Croton-Watch Full Page"
-  data-heading3="Croton-Watch Responsive View"
-  data-heading4="Croton-Watch Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    
-    <!-- Velatrixa -->
-    <div class="project-card custom">
-      <img src="./images/velatrixa.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Velatrixa Billing Solutions</h3>
-        <button class="view-btn" data-title="Velatrixa" data-desc="Velatrixa provides end-to-end RCM services, specializing in data-driven billing for healthcare providers. The website features sections for service breakdown, testimonials, HIPAA compliance assurance, and a lead-gen contact form. It has a clean UI/UX, a calm blue-based color palette, and performance-optimized code for fast access by medical clients."
-        data-link="https://velatrixa.com/"
-        data-img1="images/velatricauikit.jpeg"
-  data-img2="images/velatrixafullpageimg.png"
-  data-img3="images/velaresponsive.png"
-  data-img4="images/velatrixacolor.png"
-  data-heading1="Velatrixa UI Kit"
-  data-heading2="Velatrixa Full Page"
-  data-heading3="Velatrixa Responsive View"
-  data-heading4="Velatrixa Color Palette">View Project</button>
-      </div>
-      </div>
-    </div>
-    <!-- highsman -->
-    <div class="project-card shopify">
-      <img src="./images/highsmenbox.PNG" alt="">
-      <div class="filter">
-      <div class="overlay">
-        <h3>Highsman</h3>
-        <button class="view-btn" data-title="Highsman" data-desc="Highsman is a lifestyle cannabis brand co-founded by NFL legend Ricky Williams. Built on Shopify, the site merges commerce and storytelling. It includes product categories, athlete branding, blog content, and promotional banners. The design reflects urban culture, sports identity, and luxury cannabis appeal — tailored for both recreational buyers and lifestyle followers."
-        data-link="https://www.highsman.com/"
-        data-img1="images/highsmenuikit.png"
-  data-img2="images/highsmen.png"
-  data-img3="images/highsmenreponsive.png"
-  data-img4="images/highsmencolor.png"
-  data-heading1="Highsman UI Kit"
-  data-heading2="Highsman Full Page"
-  data-heading3="Highsman Responsive View"
-  data-heading4="Highsman Color Palette">View Project</button>
-      </div>
-      </div>
+      <article class="product reveal">
+        <a class="shot" href="https://www.appointslot.com/" target="_blank" rel="noopener"><img src="images/shot-appointslot.jpg" alt="AppointSlot website"></a>
+        <div class="body">
+          <span class="kicker">AI product · App development</span>
+          <h3>AppointSlot</h3>
+          <p>Appointment scheduling for clinics, spas, salons, fitness studios and consultants.</p>
+          <p class="role"><b>My role:</b> AppointSlot app development as AI product developer, plus the WordPress site</p>
+          <ul>
+            <li>Next.js booking app: booking flow, reschedule &amp; cancel, waitlist, dashboard and embeddable widget</li>
+            <li>Custom WordPress marketing theme with industry landing pages, pricing and case studies</li>
+            <li>Launch social media campaign for Instagram, Facebook and LinkedIn</li>
+          </ul>
+          <div class="tags"><span>WordPress</span><span>ACF</span><span>Next.js</span><span>Tailwind</span><span>shadcn/ui</span></div>
+          <div class="foot"><span class="muted">Live</span><a class="link" href="https://www.appointslot.com/" target="_blank" rel="noopener">appointslot.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </article>
     </div>
 
-    <!-- Add more project-card divs here -->
-  </div>
-</div>
-<div class="show-more-container" style="text-align: center; margin-top: 20px;">
-  <button class="btn" id="showMoreBtn">Show More</button>
-</div>
-
-<!-- Popup Modal -->
-<div class="modal" id="projectModal">
-  <div class="bg">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc"></p>
-<a id="visitSiteBtn" href="#" target="_blank" class="model_btn" >Visit Site</a>
-
-      <div class="site_view">
-        <div class="right">
-          <h4 id="headingUiKit">UI Kit Style</h4>
-        </div>
-        <div class="img_box">
-          <img id="imgUiKit" src="" alt="">
-        </div>
+    <div class="ai-band reveal">
+      <div><span class="eyebrow" style="color:#E8C6E8">How I build</span><h3 style="margin-top:10px">AI-assisted product development</h3><p>I use AI coding agents like Claude Code and Cursor to ship product features faster, and I stay in charge of quality.</p></div>
+      <div class="steps">
+        <div><b>01 · SPEC</b><p>Write the spec and acceptance criteria</p></div>
+        <div><b>02 · PLAN</b><p>Plan the build and set agent rules</p></div>
+        <div><b>03 · BUILD</b><p>Build with Claude Code and Cursor</p></div>
+        <div><b>04 · SHIP</b><p>Review, test and ship the code</p></div>
       </div>
-
-      <div class="site_view">
-        <div class="right">
-          <h4 id="headingFullPreview">Full Preview</h4>
-        </div>
-        <div class="img_box">
-          <img id="imgFullPreview" src="" alt="">
-        </div>
-      </div>
-
-      <div class="site_view">
-        <div class="right">
-          <h4 id="headingResponsive">Responsive</h4>
-        </div>
-        <div class="img_box">
-          <img id="imgResponsive" src="" alt="">
-        </div>
-      </div>
-
-      <div class="site_view">
-        <div class="right">
-          <h4 id="headingPalette">Color Palette</h4>
-        </div>
-        <div class="img_box">
-          <img id="imgColorPalette" src="" alt="">
-        </div>
-      </div>
-
     </div>
   </div>
-</div>
+</section>
 
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="exp-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Experience</span><h2>Where I've worked</h2></div>
+      <p>From freelance sites to agency work for global clients, and now SaaS products.</p>
+    </div>
+    <div class="timeline">
+      <div class="job now reveal">
+        <div><div class="when">Oct 2025 – Present</div><span class="now-pill">Current</span></div>
+        <div>
+          <h3>WordPress &amp; AI Product Developer</h3>
+          <div class="org"><b>Iplex</b> · in-house SaaS products CareOS &amp; AppointSlot</div>
+          <div class="split">
+            <div><h4>WordPress Developer</h4><ul><li>Built the custom AppointSlot WordPress theme with ACF and custom templates.</li><li>Designed the launch social media campaign.</li></ul></div>
+            <div><h4>AI Product Developer</h4><ul><li><b>CareOS app development:</b> hospital &amp; clinic operating system (React, TypeScript, NestJS API).</li><li><b>AppointSlot app development:</b> booking app, dashboard and widget (Next.js).</li><li>Built with AI coding agents (Claude Code, Cursor) and Playwright tests.</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div><div class="when">Jan 2025 – Present</div></div>
+        <div><h3>Web Developer</h3><div class="org"><b>CloudRCM Billing Solutions</b></div>
+          <ul><li>Lead custom WordPress projects for medical billing and healthtech clients: custom themes, plugin integration and lead-generation pages.</li><li>Optimise page speed and on-page SEO across client sites.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div><div class="when">Jan 2023 – Jul 2024</div></div>
+        <div><h3>Web Developer</h3><div class="org"><b>Zinda Agency</b> · Canada (Remote)</div>
+          <ul><li>Built and customised WordPress, Shopify and Webflow sites for global clients in real estate, e-commerce and services.</li><li>Turned Figma designs into responsive, interactive pages and maintained them after launch.</li></ul></div>
+      </div>
+      <div class="job reveal">
+        <div><div class="when">2021 · Internship</div></div>
+        <div><h3>Junior Web Developer</h3><div class="org"><b>Freelance Projects</b></div>
+          <ul><li>Built small-business websites with WordPress and HTML, CSS and JavaScript.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    </section>
- <!-- portfolio section end  -->
- <!-- contact form section start  -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact_wrap">
-          <div class="r col">
-      <h2>Contact Address</h2>
-     <ul>
-  <li><i class="fas fa-map-marker-alt" style="color: #b177b1;"></i> Sardar Market, Kallar Syedan, Rawat, Rawalpindi</li>
-  <li><i class="fas fa-envelope" style="color: #b177b1;"></i> <a href="mailto:ghanva.155@gmail.com"> ghanva.155@gmail.com</a></li>
-  <li><i class="fas fa-phone" style="color: #b177b1;"></i> <a href="tel:+923448287146">+92 344 8287146</a></li>
-  <li><i class="fab fa-whatsapp" style="color: #b177b1;"></i><a href="https://wa.me/923448287146" target="_blank"> +92 344 8287146</a></li>
-</ul>
-  
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Selected work</span><h2>Live websites I've built</h2></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="wordpress">WordPress</button>
+        <button data-f="webflow">Webflow</button>
+        <button data-f="shopify">Shopify</button>
+        <button data-f="custom">Custom</button>
       </div>
-      <div class="l_col">
-        <h2>Let's Work Together</h2>
-      <form class="contact-form">
-        <input type="text" placeholder="Your Name" required />
-        <input type="email" placeholder="Your Email" required />
-        <textarea rows="5" placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
-      </div>
-      </div>
-      </div>
-    </section>
-   <!-- contact form section end  -->
-   <footer class="footer">
-  <div class="container">
-    <div class="footer-content">
-      <h3>Ghanva Bibi</h3>
-      <p>Frontend Developer • UI/UX Designer • WordPress Specialist</p>
+    </div>
+    <div class="grid" id="grid">
+      <a class="card wordpress reveal" href="https://codecure.us/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">WordPress</span><img src="images/shot-codecure.jpg" alt="CodeCure" loading="lazy"></div><div class="in"><h3>CodeCure</h3><p>Medical billing services site for US healthcare practices.</p><span class="link">codecure.us <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card custom reveal" href="https://www.cloudrcmsolutions.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Custom</span><img src="images/shot-cloudrcm.jpg" alt="CloudRCM Solutions" loading="lazy"></div><div class="in"><h3>CloudRCM Solutions</h3><p>Revenue cycle management company: billing, coding and compliance.</p><span class="link">cloudrcmsolutions.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card custom reveal" href="https://healthquestbilling.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Custom</span><img src="images/shot-hqb.jpg" alt="Health Quest Billing" loading="lazy"></div><div class="in"><h3>Health Quest Billing</h3><p>Medical billing services: claims, revenue cycle and patient billing.</p><span class="link">healthquestbilling.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card custom reveal" href="https://velatrixa.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Custom</span><img src="images/velatrixa.PNG" alt="Velatrixa" loading="lazy"></div><div class="in"><h3>Velatrixa</h3><p>End-to-end RCM services with HIPAA assurance and lead-gen forms.</p><span class="link">velatrixa.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card wordpress reveal" href="https://halifaxrealestateforsale.ca/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">WordPress</span><img src="images/halifax_box.PNG" alt="Halifax Real Estate For Sale" loading="lazy"></div><div class="in"><h3>Halifax Real Estate For Sale</h3><p>Home search for Halifax buyers with MLS listings, maps and filters.</p><span class="link">halifaxrealestateforsale.ca <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card wordpress reveal" href="https://homeshack.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">WordPress</span><img src="images/shot-homeshack.jpg" alt="HomeShack" loading="lazy"></div><div class="in"><h3>HomeShack</h3><p>Real estate platform with advanced search and IDX/MLS integration.</p><span class="link">homeshack.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card webflow reveal" href="https://www.preconproperties.ca/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Webflow</span><img src="images/preconbox.png" alt="PRE-CON Properties" loading="lazy"></div><div class="in"><h3>PRE-CON Properties</h3><p>Pre-construction condo investments with floor plans and lead capture.</p><span class="link">preconproperties.ca <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card webflow reveal" href="https://www.zinda.agency/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Webflow</span><img src="images/shot-zinda.jpg" alt="Zinda Agency" loading="lazy"></div><div class="in"><h3>Zinda Agency</h3><p>Agency site with smooth transitions and modular case studies.</p><span class="link">zinda.agency <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card webflow reveal" href="https://www.lilaverse.app/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Webflow</span><img src="images/lila-box.PNG" alt="Lilaverse" loading="lazy"></div><div class="in"><h3>Lilaverse</h3><p>Bold, animated app website with a sleek, futuristic design.</p><span class="link">lilaverse.app <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card shopify reveal" href="https://highsman.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Shopify</span><img src="images/highsmenbox.PNG" alt="Highsman" loading="lazy"></div><div class="in"><h3>Highsman</h3><p>Lifestyle brand store blending commerce and storytelling.</p><span class="link">highsman.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+      <a class="card shopify reveal" href="https://www.crotonwatch.com/" target="_blank" rel="noopener"><div class="thumb"><span class="plat">Shopify</span><img src="images/croton.PNG" alt="Croton Watch" loading="lazy"></div><div class="in"><h3>Croton Watch</h3><p>Heritage watch brand store with custom filters and mobile-first UX.</p><span class="link">crotonwatch.com <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
 
-      <ul class="footer-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<!-- ================= SERVICES ================= -->
+<section id="services" class="exp-bg">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">What I do</span><h2>Services</h2></div>
+      <p>From a single landing page to a full SaaS front-end.</p>
+    </div>
+    <div class="svc">
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></span><h3>Custom Web Development</h3><p>Fully custom websites, dynamic UIs and interactive components with clean, scalable code.</p></div>
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-3 4-3 14 0 18M12 3c3 4 3 14 0 18"/></svg></span><h3>WordPress Development</h3><p>Custom themes with ACF, plugin integration and CMS sites your team can update easily.</p></div>
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span><h3>AI Product Development</h3><p>SaaS app development, like CareOS and AppointSlot, built with AI coding agents, specs, reviews and tests.</p></div>
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5M8 16h8"/></svg></span><h3>UI/UX Design</h3><p>User-centred interfaces, wireframes and interactive prototypes in Figma.</p></div>
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Responsive &amp; Mobile-First</h3><p>Sites that look and work great on every screen size, starting from mobile.</p></div>
+      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/></svg></span><h3>Speed &amp; SEO</h3><p>Faster load times, better SEO scores and a smoother experience for visitors.</p></div>
+    </div>
+  </div>
+</section>
 
-      <div class="social-icons">
-         <a href="https://www.linkedin.com/in/ghanva-bibi-979121186" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-  <a href="https://www.instagram.com/ghanva_bibi" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-  <a href="https://www.facebook.com/ghanva.bibi" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="mailto:ghanva.155@gmail.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+<!-- ================= SKILLS + EDUCATION ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Skills</span><h2>Tools I work with</h2></div></div>
+    <div class="two">
+      <div class="panel reveal">
+        <div class="bars">
+          <div><div class="lbl"><span>HTML</span><span>Expert</span></div><div class="tr"><i style="width:99%"></i></div></div>
+          <div><div class="lbl"><span>CSS / Tailwind</span><span>Expert</span></div><div class="tr"><i style="width:95%"></i></div></div>
+          <div><div class="lbl"><span>WordPress</span><span>Expert</span></div><div class="tr"><i style="width:90%"></i></div></div>
+          <div><div class="lbl"><span>React / TypeScript</span><span>Proficient</span></div><div class="tr"><i style="width:72%"></i></div></div>
+          <div><div class="lbl"><span>JavaScript</span><span>Proficient</span></div><div class="tr"><i style="width:70%"></i></div></div>
+        </div>
+        <div class="chips"><span>Next.js</span><span>React</span><span>Vite</span><span>TypeScript</span><span>Tailwind</span><span>shadcn/ui</span><span>PHP</span><span>ACF</span><span>Webflow</span><span>Shopify</span><span>REST APIs</span><span>Figma</span><span>Claude Code</span><span>Cursor</span><span>Git</span><span>Docker</span><span>Playwright</span></div>
       </div>
+      <div class="panel edu reveal">
+        <h3>Education</h3>
+        <span class="yr">2018 – 2022</span>
+        <b>BS Software Engineering</b>
+        <p>University of Azad Jammu &amp; Kashmir, Muzaffarabad</p>
+        <hr>
+        <h3>Languages</h3>
+        <p>English (Professional) · Urdu (Native)</p>
+        <hr>
+        <a href="MYCV.pdf" download="Ghanva-Bibi-CV.pdf" class="btn btn-primary"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download full CV</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <p class="copyright">
-        &copy; 2025 Ghanva Bibi. All Rights Reserved.
-      </p>
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <span class="eyebrow" style="color:#E8C6E8">Contact</span>
+        <h2 style="margin-top:14px">Let's build something <em>great</em> together</h2>
+        <p class="lead">Have a website, a WordPress project or a SaaS product in mind? Send me a message and I'll get back to you.</p>
+        <div class="ctas">
+          <a class="btn btn-light" href="mailto:ghanva.155@gmail.com">Email me</a>
+          <a class="btn btn-line" href="https://wa.me/923448287146" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="clist">
+        <a href="mailto:ghanva.155@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div style="all:unset"><small>Email</small><span>ghanva.155@gmail.com</span></div></a>
+        <a href="tel:+923448287146"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div style="all:unset"><small>Phone &amp; WhatsApp</small><span>+92 344 8287146</span></div></a>
+        <a href="https://www.linkedin.com/in/ghanva-bibi-979121186" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><div style="all:unset"><small>LinkedIn</small><span>linkedin.com/in/ghanva-bibi</span></div></a>
+        <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div style="all:unset"><small>Location</small><span>Bahria Town Phase 4, Rawalpindi</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ghanva Bibi · WordPress &amp; AI Product Developer</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/ghanva-bibi-979121186" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+      <a href="https://www.instagram.com/ghanva_bibi" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.5 2-5.7 5.7-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.5-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2-5.5-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 3.9.1 2.6.1 3.8 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.4 3.8-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.8-1.4-4-4-.1-1-.1-1.3-.1-3.9s0-2.9.1-3.9c.1-2.6 1.4-3.8 4-4 1-.1 1.3-.1 3.9-.1z"/></svg></a>
+      <a href="https://www.facebook.com/ghanva.bibi" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5V12h2.8v9.8H14V12h2.8l.4-3.5z"/></svg></a>
     </div>
   </div>
 </footer>
 
+<script>
+  // sticky nav border + mobile menu
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+  document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+  document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
 
-  <!-- footer end here -->
-    <script src="./js/code.jquery.com_jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Slick Slider JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-    
-    <!-- GSAP and ScrollTrigger -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <!-- Custom JS -->
-    
-    <script src="./js/slick.min.js"></script>
-    <script src="./js/custom.js"></script>
-    <script>
-      
-// Modal Popup Logic
-const modal = document.getElementById('projectModal');
-const modalTitle = document.getElementById('modalTitle');
-const modalDesc = document.getElementById('modalDesc');
-const viewBtns = document.querySelectorAll('.view-btn');
-const closeBtn = document.querySelector('.close-btn');
-
-viewBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    modalTitle.textContent = btn.getAttribute('data-title');
-    modalDesc.textContent = btn.getAttribute('data-desc');
-    modal.style.display = 'flex';
+  // work filters
+  const btns=document.querySelectorAll('#filters button');
+  btns.forEach(b=>b.onclick=()=>{
+    btns.forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('#grid .card').forEach(c=>{
+      c.classList.toggle('hide',b.dataset.f!=='all'&&!c.classList.contains(b.dataset.f));
+    });
   });
-});
 
-closeBtn.addEventListener('click', () => {
-  modal.style.display = 'none';
-});
-
-window.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.style.display = 'none';
-  }
-});
-    </script>
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
